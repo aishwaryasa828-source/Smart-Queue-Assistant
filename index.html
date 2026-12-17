@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Queue Assistant</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #eef3f8;
+            color: #263445;
+        }
+
+        header {
+            background: #1261a0;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 12px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 25px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000012;
+        }
+
+        h2 {
+            color: #1261a0;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 15px 0 7px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 18px;
+            border: none;
+            border-radius: 7px;
+            background: #1261a0;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #enableSoundButton {
+            background: #16834a;
+        }
+
+        .result {
+            background: #f3f7fb;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .result p {
+            margin: 14px 0;
+        }
+
+        .result strong {
+            color: #1261a0;
+        }
+
+        #notification {
+            background: #e8f5e9;
+            padding: 14px;
+            margin-top: 15px;
+            text-align: center;
+            border-radius: 7px;
+            color: #176b35;
+            font-weight: bold;
+        }
+
+        #soundStatus {
+            text-align: center;
+            color: #555;
+        }
+
+        footer {
+            text-align: center;
+            color: #666;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Smart Queue Assistant</h1>
+    <p>Hospital Queue Management System</p>
+</header>
+
+<div class="container">
+
+    <!-- PATIENT REGISTRATION -->
+
+    <div class="card">
+
+        <h2>Patient Registration</h2>
+
+        <form id="patientForm">
+
+            <label for="hospital">Select Hospital</label>
+
+            <select id="hospital" required>
+                <option value="">Select Hospital</option>
+                <option value="Government Hospital">Government Hospital</option>
+                <option value="City Hospital">City Hospital</option>
+                <option value="District Hospital">District Hospital</option>
+            </select>
+
+            <label for="patientName">Patient Name</label>
+
+            <input
+                type="text"
+                id="patientName"
+                placeholder="Enter patient name"
+                required
+            >
+
+            <label for="department">Select Department</label>
+
+            <select id="department" required>
+                <option value="">Select Department</option>
+                <option value="General Medicine">General Medicine</option>
+                <option value="Dental">Dental</option>
+                <option value="Pediatrics">Pediatrics</option>
+                <option value="Cardiology">Cardiology</option>
+                <option value="Orthopedics">Orthopedics</option>
+            </select>
+
+            <button type="submit" id="tokenButton">
+                Generate Token
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- SOUND NOTIFICATIONS -->
+
+    <div class="card">
+
+        <h2>Sound Notifications</h2>
+
+        <button type="button" id="enableSoundButton">
+            🔔 Enable Sound Alerts
+        </button>
+
+        <p id="soundStatus">
+            Sound alerts are not enabled.
+        </p>
+
+    </div>
+
+
+    <!-- TOKEN DETAILS -->
+
+    <div class="card">
+
+        <h2>Your Token Details</h2>
+
+        <div class="result">
+
+            <p>
+                Hospital:
+                <strong id="hospitalDisplay">--</strong>
+            </p>
+
+            <p>
+                Token Number:
+                <strong id="tokenNumber">--</strong>
+            </p>
+
+            <p>
+                Estimated Waiting Time:
+                <strong id="waitingTime">--</strong>
+            </p>
+
+            <p>
+                Now Serving:
+                <strong id="servingToken">--</strong>
+            </p>
+
+            <p>
+                Waiting Patients:
+                <strong id="waitingPatients">--</strong>
+            </p>
+
+        </div>
+
+        <p id="notification" aria-live="polite">
+            Please register to get your token.
+        </p>
+
+    </div>
+
+</div>
+
+<footer>
+    Smart Queue Assistant | Hospital Queue Management System
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

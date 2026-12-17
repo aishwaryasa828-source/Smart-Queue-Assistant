@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Patient Account - Smart Queue Assistant</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf3f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 420px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #0002;
+        }
+
+        h2 {
+            text-align: center;
+            color: #087eae;
+        }
+
+        p {
+            text-align: center;
+            color: #555;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 22px;
+            background: #0789c4;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #056b9a;
+        }
+
+        #message {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        a {
+            color: #0789c4;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Smart Queue Assistant</h2>
+    <p>Create Your Patient Account</p>
+
+    <form id="signupForm">
+
+        <label>Patient Name</label>
+        <input type="text" id="signupName"
+               placeholder="Enter your name" required>
+
+        <label>Email Address</label>
+        <input type="email" id="signupEmail"
+               placeholder="Enter your email" required>
+
+        <label>Mobile Number</label>
+        <input type="tel" id="signupMobile"
+               placeholder="Enter 10 digit mobile number"
+               pattern="[0-9]{10}" required>
+
+        <label>Password</label>
+        <input type="password" id="signupPassword"
+               placeholder="Create password"
+               minlength="8" required>
+
+        <label>Confirm Password</label>
+        <input type="password" id="confirmPassword"
+               placeholder="Confirm password" required>
+
+        <button type="submit">Create Account</button>
+
+    </form>
+
+    <div id="message"></div>
+
+    <p>
+        Already have an account?
+        <a href="login.html">Login Here</a>
+    </p>
+
+</div>
+
+<script src="auth.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Queue Assistant - Admin Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #eef3f8;
+            color: #263445;
+        }
+
+        header {
+            background: #1261a0;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 25px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px #00000012;
+        }
+
+        h2 {
+            color: #1261a0;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 17px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            background: #1261a0;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .token-display {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .token-display h1 {
+            color: #16834a;
+            font-size: 45px;
+            margin: 10px;
+        }
+
+        #adminMessage {
+            text-align: center;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 7px;
+            background: #e8f5e9;
+            color: #176b35;
+        }
+
+        .patient {
+            padding: 12px;
+            background: #f3f7fb;
+            margin-top: 10px;
+            border-radius: 7px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Smart Queue Assistant</h1>
+    <p>Admin Dashboard</p>
+</header>
+
+<div class="container">
+
+    <!-- SERVING TOKEN -->
+
+    <div class="card">
+
+        <h2>Current Serving Token</h2>
+
+        <div class="token-display">
+            <p>Now Serving</p>
+            <h1 id="currentServingDisplay">25</h1>
+        </div>
+
+    </div>
+
+
+    <!-- UPDATE TOKEN -->
+
+    <div class="card">
+
+        <h2>Update Serving Token</h2>
+
+        <label for="servingTokenInput">
+            Enter New Serving Token
+        </label>
+
+        <input
+            type="number"
+            id="servingTokenInput"
+            min="1"
+            placeholder="Enter token number"
+        >
+
+        <button
+            type="button"
+            id="updateServingButton"
+        >
+            Update Serving Token
+        </button>
+
+        <p id="adminMessage" aria-live="polite">
+            Ready to update serving token.
+        </p>
+
+    </div>
+
+
+    <!-- PATIENT DETAILS -->
+
+    <div class="card">
+
+        <h2>Registered Patients</h2>
+
+        <div id="patientList">
+            No patients registered yet.
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    // STORAGE KEYS
+
+    const SERVING_TOKEN_KEY = "currentServingToken";
+    const LAST_TOKEN_KEY = "lastToken";
+    const PATIENTS_KEY = "hospitalPatients";
+
+
+    // GET CURRENT SERVING TOKEN
+
+    function loadServingToken() {
+
+        let currentToken =
+            Number(localStorage.getItem(SERVING_TOKEN_KEY));
+
+        if (!Number.isFinite(currentToken) || currentToken < 1) {
+            currentToken = 25;
+            localStorage.setItem(
+                SERVING_TOKEN_KEY,
+                String(currentToken)
+            );
+        }
+
+        document.getElementById(
+            "currentServingDisplay"
+        ).textContent = currentToken;
+
+        document.getElementById(
+            "servingTokenInput"
+        ).value = currentToken;
+
+    }
+
+
+    // UPDATE SERVING TOKEN
+
+    function updateServingToken() {
+
+        const input = document.getElementById(
+            "servingTokenInput"
+        );
+
+        const newToken = Number(input.value);
+
+        const lastToken =
+            Number(localStorage.getItem(LAST_TOKEN_KEY)) || 24;
+
+        if (
+            input.value.trim() === "" ||
+            !Number.isInteger(newToken) ||
+            newToken < 1
+        ) {
+
+            alert("Please enter a valid token number.");
+            return;
+
+        }
+
+        if (newToken > lastToken) {
+
+            alert("Serving token cannot be greater than the last generated token (" + lastToken + ").");
+            return;
+
+        }
+
+
+        // Save updated serving token
+
+        localStorage.setItem(
+            SERVING_TOKEN_KEY,
+            String(newToken)
+        );
+
+
+        // Update dashboard
+
+        document.getElementById(
+            "currentServingDisplay"
+        ).textContent = newToken;
+
+
+        // Success message
+
+        document.getElementById(
+            "adminMessage"
+        ).textContent =
+            "Serving token successfully updated to " + newToken;
+
+
+        // Refresh patient list
+
+        displayPatients();
+
+    }
+
+
+    // DISPLAY REGISTERED PATIENTS
+
+    function displayPatients() {
+
+        const patients = JSON.parse(
+            localStorage.getItem(PATIENTS_KEY) || "[]"
+        );
+
+        const patientList =
+            document.getElementById("patientList");
+
+        if (patients.length === 0) {
+
+            patientList.textContent =
+                "No patients registered yet.";
+
+            return;
+
+        }
+
+        patientList.innerHTML = "";
+
+        patients.forEach(function(patient) {
+
+            const div = document.createElement("div");
+
+            div.className = "patient";
+
+            const name = document.createElement("strong");
+            name.textContent = patient.name || "Unknown";
+
+            const details = document.createElement("p");
+            details.textContent =
+                "Token: " + patient.token +
+                " | Department: " + patient.department;
+
+            div.appendChild(name);
+            div.appendChild(details);
+
+            patientList.appendChild(div);
+
+        });
+
+    }
+
+
+    // BUTTON CONNECTION
+
+    document.getElementById(
+        "updateServingButton"
+    ).addEventListener(
+        "click",
+        updateServingToken
+    );
+
+
+    // LISTEN FOR PATIENT REGISTRATION
+
+    window.addEventListener("storage", function(event) {
+
+        if (event.key === PATIENTS_KEY) {
+            displayPatients();
+        }
+
+        if (event.key === LAST_TOKEN_KEY) {
+            displayPatients();
+        }
+
+    });
+
+
+    // INITIALIZE DASHBOARD
+
+    loadServingToken();
+    displayPatients();
+
+</script>
+
+</body>
+</html>

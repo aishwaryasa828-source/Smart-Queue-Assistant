@@ -1,0 +1,215 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #e3f2fd, #f5faff);
+    min-height: 100vh;
+    padding: 30px 15px;
+    color: #17324d;
+}
+
+h1 {
+    text-align: center;
+    color: #0756a3;
+    margin-bottom: 10px;
+    font-size: 30px;
+}
+
+h2 {
+    text-align: center;
+    color: #45657f;
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.container {
+    background: white;
+    max-width: 600px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0, 60, 120, 0.12);
+}
+
+.container h3 {
+    color: #0756a3;
+    margin: 15px 0 20px;
+    text-align: center;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 15px 0 8px;
+    color: #29445d;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #b9cfe2;
+    border-radius: 9px;
+    background: #f8fbff;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: #0878d1;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 22px;
+    border: none;
+    border-radius: 9px;
+    background: #0866b5;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #034b8a;
+}
+
+#hospitalResult,
+#tokenNumber,
+#waitingTime,
+#servingToken,
+#waitingPatients {
+    background: #f0f7ff;
+    padding: 13px;
+    margin: 9px 0;
+    border-radius: 8px;
+    color: #234c70;
+    font-weight: bold;
+    text-align: center;
+}
+
+#tokenNumber {
+    background: #dceeff;
+    color: #0756a3;
+    font-size: 21px;
+    border: 1px solid #a9d2f5;
+}
+
+#servingToken {
+    background: #e7f7ed;
+    color: #207444;
+}
+
+#notification {
+    background: #fff5d9;
+    color: #875c00;
+    padding: 15px;
+    border-radius: 9px;
+    text-align: center;
+    font-size: 15px;
+    margin-top: 18px;
+}
+
+@media (max-width: 500px) {
+    .container {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
+/* ADMIN QUEUE TABLE */
+
+.container {
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+
+.summary {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.summary h3 {
+    background: #e6f4ff;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background: #168bc1;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f2f8fc;
+}
+
+button {
+    cursor: pointer;
+}
+/* STEP 3: PATIENT NOTIFICATION DESIGN */
+
+.notification {
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.notification.waiting {
+    background: #e8f1ff;
+    color: #245b91;
+}
+
+.notification.approaching {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.notification.success {
+    background: #d4edda;
+    color: #155724;
+    font-size: 18px;
+}
+
+.notification.warning {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.notification.completed {
+    background: #d1ecf1;
+    color: #0c5460;
+}
